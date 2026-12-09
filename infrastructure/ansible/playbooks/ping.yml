@@ -1,0 +1,9 @@
+
+---
+- name: Test connection to DevOps Pulse EC2
+  hosts: devops_servers
+  gather_facts: false
+
+  tasks:
+    - name: Check SSH and Ansible connectivity
+      ansible.builtin.ping:

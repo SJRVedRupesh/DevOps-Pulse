@@ -1,0 +1,76 @@
+
+---
+- name: Deploy DevOps Pulse on AWS EC2
+  hosts: devops_servers
+  become: true
+  gather_facts: false
+
+  vars:
+    app_directory: /opt/devops-pulse
+    project_root: "{{ playbook_dir }}/../../.."
+
+  tasks:
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: "{{ app_directory }}"
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+        mode: "0755"
+
+    - name: Transfer DevOps Pulse project to EC2
+      become: false
+      ansible.posix.synchronize:
+        src: "{{ project_root }}/"
+        dest: "{{ app_directory }}/"
+        archive: true
+        delete: false
+        rsync_opts:
+          - "--exclude=.git/"
+          - "--exclude=node_modules/"
+          - "--exclude=**/node_modules/"
+          - "--exclude=.next/"
+          - "--exclude=**/.next/"
+          - "--exclude=.env"
+          - "--exclude=.env.*"
+          - "--include=.env.example"
+          - "--exclude=terraform.tfstate*"
+          - "--exclude=*.tfstate*"
+          - "--exclude=tfplan"
+          - "--exclude=.terraform/"
+          - "--exclude=infrastructure/terraform/keys/"
+          - "--exclude=coverage/"
+          - "--exclude=**/coverage/"
+
+    - name: Verify Docker Compose file exists
+      ansible.builtin.stat:
+        path: "{{ app_directory }}/docker-compose.yml"
+      register: compose_file
+
+    - name: Check Docker Compose file
+      ansible.builtin.assert:
+        that:
+          - compose_file.stat.exists
+        fail_msg: "docker-compose.yml was not found in the application directory."
+
+    - name: Build and start DevOps Pulse containers
+      ansible.builtin.command:
+        cmd: docker compose up -d --build
+        chdir: "{{ app_directory }}"
+      register: deployment_result
+
+    - name: Display deployment output
+      ansible.builtin.debug:
+        var: deployment_result.stdout_lines
+
+    - name: Check running containers
+      ansible.builtin.command:
+        cmd: docker compose ps
+        chdir: "{{ app_directory }}"
+      register: container_status
+      changed_when: false
+
+    - name: Display container status
+      ansible.builtin.debug:
+        var: container_status.stdout_lines

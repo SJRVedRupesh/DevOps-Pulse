@@ -1,0 +1,107 @@
+
+# ==========================================
+# NODE.JS
+# ==========================================
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# NEXT.JS
+# ==========================================
+.next/
+**/.next/
+out/
+**/out/
+.turbo/
+
+# ==========================================
+# BUILD OUTPUT AND TEST COVERAGE
+# ==========================================
+dist/
+**/dist/
+build/
+**/build/
+coverage/
+**/coverage/
+
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# ==========================================
+# LOGS AND TEMPORARY FILES
+# ==========================================
+*.log
+logs/
+tmp/
+temp/
+*.retry
+
+# ==========================================
+# LOCAL DATA AND DATABASE
+# ==========================================
+.data/
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# TERRAFORM
+# ==========================================
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+crash.log
+crash.*.log
+
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Keep Terraform dependency lock file
+!*.terraform.lock.hcl
+
+# ==========================================
+# SSH PRIVATE KEYS AND CERTIFICATES
+# ==========================================
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+
+# Specific project private key
+infrastructure/terraform/keys/rupesh-devops-pulse-key
+
+# ==========================================
+# ANSIBLE
+# ==========================================
+vault_password_file
+
+# ==========================================
+# DOCKER
+# ==========================================
+.docker/
+
+# ==========================================
+# IDE AND EDITOR
+# ==========================================
+.vscode/
+.idea/
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
