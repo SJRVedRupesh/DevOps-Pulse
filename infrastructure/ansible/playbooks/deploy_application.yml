@@ -1,3 +1,4 @@
+clear
 
 ---
 - name: Deploy DevOps Pulse on AWS EC2
