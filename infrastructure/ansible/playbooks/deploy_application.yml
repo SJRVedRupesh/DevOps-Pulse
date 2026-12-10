@@ -1,4 +1,3 @@
-clear
 
 ---
 - name: Deploy DevOps Pulse on AWS EC2
@@ -11,7 +10,6 @@ clear
     project_root: "{{ playbook_dir }}/../../.."
 
   tasks:
-
     - name: Create application directory
       ansible.builtin.file:
         path: "{{ app_directory }}"
@@ -34,8 +32,8 @@ clear
           - "--exclude=.next/"
           - "--exclude=**/.next/"
           - "--exclude=.env"
-          - "--exclude=.env.*"
           - "--include=.env.example"
+          - "--exclude=.env.*"
           - "--exclude=terraform.tfstate*"
           - "--exclude=*.tfstate*"
           - "--exclude=tfplan"
